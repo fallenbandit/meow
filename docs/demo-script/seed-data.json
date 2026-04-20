@@ -1,0 +1,22 @@
+{
+  "parent": {
+    "name": "Demo Parent",
+    "email": "parent@mentoros.demo"
+  },
+  "child": {
+    "name": "Billy",
+    "grade_band": "middle_school"
+  },
+  "assignment": {
+    "title": "Pythagorean Theorem Worksheet",
+    "subject": "Geometry",
+    "description": "Complete the worksheet on the Pythagorean Theorem. Show all work. Use the formula a\u00b2 + b\u00b2 = c\u00b2 to solve for missing side lengths.",
+    "allowed_resources": [
+      "khanacademy.org",
+      "textbook PDF",
+      "calculator"
+    ],
+    "expected_deliverable": "Completed worksheet in Google Docs",
+    "source_type": "manual"
+  }
+}

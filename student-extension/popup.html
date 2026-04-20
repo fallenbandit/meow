@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MentorOS Student Companion</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        width: 360px;
+        background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+        color: #0f172a;
+      }
+      .shell {
+        padding: 18px;
+        display: grid;
+        gap: 14px;
+      }
+      .hero {
+        padding: 16px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+        color: white;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .hero p {
+        margin: 8px 0 0;
+        font-size: 13px;
+        line-height: 1.5;
+        opacity: 0.92;
+      }
+      .panel {
+        padding: 14px;
+        border-radius: 18px;
+        background: white;
+        border: 1px solid #dbe2ea;
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+        display: grid;
+        gap: 12px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+      }
+      input {
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font: inherit;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      button {
+        border: 0;
+        border-radius: 12px;
+        padding: 11px 12px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #2563eb;
+        color: white;
+      }
+      button.secondary {
+        background: #e2e8f0;
+        color: #0f172a;
+      }
+      .status {
+        display: grid;
+        gap: 10px;
+        font-size: 13px;
+        color: #334155;
+      }
+      .status strong {
+        color: #0f172a;
+      }
+      .hint {
+        font-size: 12px;
+        color: #64748b;
+        line-height: 1.5;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        padding: 7px 10px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 12px;
+        font-weight: 700;
+        width: fit-content;
+      }
+      .error {
+        color: #b91c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="hero">
+        <h1>MentorOS Student Companion</h1>
+        <p>
+          Chromebook-first monitoring baseline for the active session. Start
+          from a parent-created session ID and the extension derives assignment
+          context from the backend.
+        </p>
+      </div>
+
+      <div class="panel">
+        <label>
+          Backend URL
+          <input id="backend-url" type="url" placeholder="http://127.0.0.1:8000/api/v1" />
+        </label>
+        <label>
+          Session ID
+          <input id="session-id" type="text" placeholder="Paste a live session ID" />
+        </label>
+        <label>
+          Monitor Interval (seconds)
+          <input id="interval" type="number" min="30" max="300" step="5" />
+        </label>
+        <div class="actions">
+          <button id="load-context" class="secondary">Load Context</button>
+          <button id="sample-now" class="secondary">Sample Now</button>
+        </div>
+        <div class="actions">
+          <button id="start" class="primary">Start Monitoring</button>
+          <button id="stop" class="secondary">Stop</button>
+        </div>
+      </div>
+
+      <div class="panel status">
+        <div class="pill" id="monitor-pill">Idle</div>
+        <div><strong>Assignment</strong>: <span id="assignment">Not loaded</span></div>
+        <div><strong>Last State</strong>: <span id="last-state">No samples yet</span></div>
+        <div><strong>Last Page</strong>: <span id="last-page">No samples yet</span></div>
+        <div id="message" class="hint">
+          Minimum interval is 30 seconds because Manifest V3 background alarms
+          are not a high-frequency loop.
+        </div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

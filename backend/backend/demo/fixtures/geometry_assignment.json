@@ -1,0 +1,8 @@
+{
+  "title": "Geometry worksheet \u2014 triangles and angles",
+  "description": "Complete problems 1\u201315 on congruent triangles. Show your work.",
+  "subject": "geometry",
+  "aligned_urls": ["http://localhost:4100/on-task.html"],
+  "drift_urls": ["http://localhost:4100/drift.html"],
+  "shortcut_urls": ["http://localhost:4100/shortcut.html"]
+}

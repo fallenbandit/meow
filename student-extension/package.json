@@ -1,0 +1,26 @@
+{
+  "name": "mentoros-student-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "npm-run-all build:dnr typecheck build:bundle",
+    "build:dnr": "node scripts/build-dnr-rules.mjs",
+    "build:bundle": "wxt build --browser chrome",
+    "zip": "wxt zip --browser chrome",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check biome.json package.json tsconfig.json wxt.config.ts entrypoints lib scripts",
+    "format": "biome check --write biome.json package.json tsconfig.json wxt.config.ts entrypoints lib scripts",
+    "prepare": "wxt prepare"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.12",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.5.4",
+    "wxt": "^0.20.25"
+  }
+}

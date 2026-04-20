@@ -1,0 +1,36 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Default permissions for the MentorOS desktop shell."
+permissions = [
+  "allow-get-shell-snapshot",
+  "allow-transition-session",
+  "allow-refresh-sessions",
+  "allow-select-session",
+  "allow-set-backend-url",
+]
+
+[[permission]]
+identifier = "allow-get-shell-snapshot"
+description = "Allows reading the shell snapshot."
+commands.allow = ["get_shell_snapshot"]
+
+[[permission]]
+identifier = "allow-transition-session"
+description = "Allows lifecycle transitions through the shell UI."
+commands.allow = ["transition_session"]
+
+[[permission]]
+identifier = "allow-refresh-sessions"
+description = "Allows refreshing live sessions from the backend."
+commands.allow = ["refresh_sessions"]
+
+[[permission]]
+identifier = "allow-select-session"
+description = "Allows binding the shell to a backend session."
+commands.allow = ["select_session"]
+
+[[permission]]
+identifier = "allow-set-backend-url"
+description = "Allows updating the backend URL."
+commands.allow = ["set_backend_url"]
