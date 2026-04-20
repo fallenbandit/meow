@@ -17,6 +17,14 @@ dependencies = [
     "alembic>=1.13",
     "python-multipart>=0.0.6",
     "websockets>=12.0",
+    # Layer 5 relevance scorer deps (shadow mode — no imports yet)
+    "onnxruntime>=1.19",
+    "trafilatura>=1.12",
+    "pymupdf>=1.24",
+    "yt-dlp>=2024.8",
+    "sqlite-vec>=0.1.6",
+    "tokenizers>=0.20",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]

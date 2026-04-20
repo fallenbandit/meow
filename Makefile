@@ -3,7 +3,7 @@ PYTHON ?= python3
 
 -include scripts/demo/*.mk
 
-.PHONY: help install backend desktop-shell agent web extension native native-test native-lint run-backend run-web run-desktop-shell test lint clean
+.PHONY: help install backend desktop-shell agent web extension native native-test native-lint run-backend run-web run-desktop-shell test lint clean fetch-models
 
 help: ## List all targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -58,6 +58,9 @@ native-test: ## Run Rust workspace tests
 
 native-lint: ## Run Rust workspace formatting checks
 	cd native && cargo fmt --check
+
+fetch-models: ## Download Layer 5 ONNX models (bge-reranker-v2-m3, bge-small-en-v1.5) into backend/models/
+	bash scripts/fetch_models.sh
 
 clean: ## Clean build artifacts
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true

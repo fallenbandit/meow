@@ -49,3 +49,6 @@ htmlcov/
 coverage.xml
 .demo-profile/
 .demo-logs/
+
+# Layer 5 ONNX model downloads (fetched via scripts/fetch_models.sh)
+backend/models/
